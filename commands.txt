@@ -1,0 +1,150 @@
+===============================================================
+Django Todo Project - Command Reference Guide
+===============================================================
+
+===============================================================
+SECTION 1: Python Virtual Environment (Standard)
+===============================================================
+
+# Create virtual environment
+python -m venv venv
+
+# Activate virtual environment
+Windows: venv\Scripts\activate
+Linux/Mac: source venv/bin/activate
+
+# Deactivate virtual environment
+deactivate
+
+# View installed Python packages
+pip freeze
+
+# Save installed packages to requirements.txt
+pip freeze > requirements.txt
+
+# Install packages from requirements.txt
+pip install -r requirements.txt
+
+
+===============================================================
+SECTION 2: UV Package Manager (Modern Alternative)
+===============================================================
+
+# Install UV package manager
+pip install uv
+
+# Initialize a new UV project
+uv init
+
+# Create virtual environment with UV
+uv venv
+
+# Activate UV virtual environment
+Windows: .venv\Scripts\activate
+Linux/Mac: source .venv/bin/activate
+
+# Install package with UV (faster than pip)
+uv add django
+
+# Install specific version
+uv add django==6.0
+
+# Remove package
+uv remove package_name
+
+
+===============================================================
+SECTION 3: Django Project Setup
+===============================================================
+
+# Create a new Django project
+django-admin startproject config .
+
+# Note: The '.' at the end creates the project in the current directory
+
+# Alternative: Create project in a new folder
+django-admin startproject myproject
+
+
+===============================================================
+SECTION 4: Django Development Server
+===============================================================
+
+# Run Django development server (default port 8000)
+python manage.py runserver
+
+# Run on custom port
+python manage.py runserver 8080
+
+# Run on specific IP and port
+python manage.py runserver 0.0.0.0:8000
+
+
+===============================================================
+SECTION 5: Django Apps
+===============================================================
+
+# Create a new Django app
+python manage.py startapp app_name
+
+# Example: Create a tasks app
+python manage.py startapp tasks
+
+# Remember to add the app to INSTALLED_APPS in settings.py
+
+
+===============================================================
+SECTION 6: Database Migrations
+===============================================================
+
+# Create migration files from model changes
+python manage.py makemigrations
+
+# Create migrations for specific app
+python manage.py makemigrations tasks
+
+# Apply migrations to database
+python manage.py migrate
+
+# Show migration status
+python manage.py showmigrations
+
+# View SQL for a migration
+python manage.py sqlmigrate tasks 0001
+
+
+===============================================================
+SECTION 7: Django Admin & User Management
+===============================================================
+
+# Create superuser for admin panel
+python manage.py createsuperuser
+
+# Change user password
+python manage.py changepassword username
+
+
+===============================================================
+SECTION 8: Django Shell
+===============================================================
+
+# Open Django interactive shell
+python manage.py shell
+
+===============================================================
+PROJECT SPECIFIC NOTES
+===============================================================
+
+This is a Django Todo application with the following apps:
+- tasks: Main todo task management app
+
+Database: SQLite (db.sqlite3)
+
+Project structure:
+- config/: Main project configuration
+- tasks/: Todo tasks app
+
+
+===============================================================
+END OF DOCUMENTATION
+===============================================================
